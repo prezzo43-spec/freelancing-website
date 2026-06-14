@@ -496,6 +496,11 @@ select:focus {
   color: #4c1d95;
 }
 
+.badge-category.writing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .app-shell.dark-mode .badge-category {
   background: rgba(100, 116, 139, 0.3);
 }
@@ -837,6 +842,97 @@ textarea {
 .withdrawal-item strong {
   color: var(--success);
   font-size: 1.1rem;
+}
+
+/* Deposit Card */
+.deposit-card {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.deposit-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.deposit-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--light-text);
+  margin: 0;
+}
+
+.app-shell.dark-mode .deposit-description {
+  color: var(--dark-text);
+}
+
+.current-balance, .current-bids {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--light-bg);
+  border-radius: 0.75rem;
+  border: var(--border);
+}
+
+.app-shell.dark-mode .current-balance,
+.app-shell.dark-mode .current-bids {
+  background: rgba(100, 116, 139, 0.1);
+  border-color: #475569;
+}
+
+.balance-label, .bids-label {
+  font-weight: 600;
+  color: var(--light-text);
+}
+
+.app-shell.dark-mode .balance-label,
+.app-shell.dark-mode .bids-label {
+  color: var(--dark-text);
+}
+
+.balance-amount, .bids-amount {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.payment-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  text-decoration: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+  cursor: pointer;
+}
+
+.payment-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.payment-button:active {
+  transform: translateY(0);
+}
+
+.payment-note {
+  font-size: 0.9rem;
+  color: #6b7280;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.app-shell.dark-mode .payment-note {
+  color: #9ca3af;
 }
 
 /* Profile Card */

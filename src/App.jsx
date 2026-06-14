@@ -100,6 +100,66 @@ const jobs = [
     reward: 280,
     skills: ['AWS', 'DevOps', 'Infrastructure'],
     deadline: '28 days'
+  },
+  {
+    id: 9,
+    title: 'Blog post on AI trends',
+    description: 'Write a 2000-word blog post about latest AI trends and their impact on businesses.',
+    category: 'Writing',
+    difficulty: 'Intermediate',
+    reward: 18,
+    skills: ['Content Writing', 'Research', 'AI Knowledge'],
+    deadline: '5 days'
+  },
+  {
+    id: 10,
+    title: 'Product description writing',
+    description: 'Write compelling product descriptions for 10 e-commerce products. SEO-friendly copy required.',
+    category: 'Writing',
+    difficulty: 'Beginner',
+    reward: 15,
+    skills: ['Copywriting', 'E-commerce', 'SEO'],
+    deadline: '3 days'
+  },
+  {
+    id: 11,
+    title: 'Social media captions',
+    description: 'Create 20 engaging social media captions for Instagram and Facebook posts.',
+    category: 'Writing',
+    difficulty: 'Beginner',
+    reward: 12,
+    skills: ['Social Media', 'Copywriting', 'Engagement'],
+    deadline: '2 days'
+  },
+  {
+    id: 12,
+    title: 'Email newsletter writing',
+    description: 'Write a monthly email newsletter for SaaS startup. Include features, tips, and customer stories.',
+    category: 'Writing',
+    difficulty: 'Intermediate',
+    reward: 20,
+    skills: ['Email Marketing', 'Content Writing', 'Storytelling'],
+    deadline: '4 days'
+  },
+  {
+    id: 13,
+    title: 'Meta descriptions for website',
+    description: 'Write SEO-optimized meta descriptions for 30 website pages.',
+    category: 'Writing',
+    difficulty: 'Beginner',
+    reward: 10,
+    skills: ['SEO Writing', 'Copywriting'],
+    deadline: '2 days'
+  },
+  {
+    id: 14,
+    title: 'Product review articles',
+    description: 'Write 5 detailed product reviews (500 words each) for tech products.',
+    category: 'Writing',
+    difficulty: 'Intermediate',
+    reward: 25,
+    skills: ['Technical Writing', 'Reviews', 'Research'],
+    deadline: '7 days'
   }
 ];
 
@@ -158,7 +218,7 @@ function App() {
     [selectedJobId]
   );
 
-  const categories = ['All', 'Design', 'Development', 'Branding', 'Marketing', 'Media'];
+  const categories = ['All', 'Design', 'Development', 'Branding', 'Marketing', 'Media', 'Writing'];
   const difficulties = ['All', 'Beginner', 'Intermediate', 'Advanced'];
 
   const filteredJobs = useMemo(() => {
@@ -427,6 +487,12 @@ function App() {
           >
             💸 Withdrawals
           </button>
+          <button 
+            className={`tab ${activeTab === 'deposit' ? 'active' : ''}`}
+            onClick={() => setActiveTab('deposit')}
+          >
+            💳 Add Funds
+          </button>
         </div>
 
         {/* Jobs Tab */}
@@ -608,6 +674,28 @@ function App() {
                 ))}
               </ul>
             )}
+          </section>
+        )}
+
+        {/* Deposit Tab */}
+        {activeTab === 'deposit' && (
+          <section className="card deposit-card">
+            <h2>💳 Recharge Your Bids</h2>
+            <div className="deposit-content">
+              <p className="deposit-description">Click the button below to add funds to your account and purchase more bids to submit proposals on projects.</p>
+              <div className="current-balance">
+                <span className="balance-label">Current Balance:</span>
+                <span className="balance-amount">${user.balance.toFixed(2)}</span>
+              </div>
+              <div className="current-bids">
+                <span className="bids-label">Available Bids:</span>
+                <span className="bids-amount">{user.freeBidsLeft + user.paidBids}</span>
+              </div>
+              <a href="https://shujaapay.me/pay/58831b7aR" target="_blank" rel="noopener noreferrer" className="payment-button">
+                💳 Pay Now - Recharge Bids
+              </a>
+              <p className="payment-note">You will be redirected to our secure payment portal. After successful payment, your account will be credited instantly.</p>
+            </div>
           </section>
         )}
 

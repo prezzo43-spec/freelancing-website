@@ -32,7 +32,7 @@ export default function Deposit() {
 
           {/* REAL SHUJAA PAY LINK */}
           <a 
-            href="https://shujaapay.me/pay/58831b7aR" 
+            href="https://shujaapay.me/pay/58831b7a" 
             target="_blank" 
             rel="noopener noreferrer"
             className="block w-full bg-gray-900 hover:bg-black text-white font-bold py-4 px-6 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-center text-lg"
